@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Livraison Casablanca | Service rapide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Service de livraison rapide à Casablanca. Livraison de colis, particuliers et petits commerces.">
+<meta name="keywords" content="livraison Casablanca, livreur Casablanca, livraison rapide Casablanca">
+
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4}
+header{background:#0d6efd;color:#fff;padding:30px;text-align:center}
+section{background:#fff;margin:15px;padding:20px;border-radius:8px}
+h2{color:#0d6efd}
+.box{background:#eef1f5;padding:15px;margin:10px 0;border-radius:6px}
+.lang{text-align:center;margin:10px}
+.lang button{padding:8px 15px;margin:5px;border:none;cursor:pointer}
+.fr{display:block}
+.ar{display:none;direction:rtl;text-align:right}
+input,textarea,select,button{width:100%;padding:10px;margin-top:10px}
+button{background:#0d6efd;color:#fff;border:none;font-weight:bold}
+footer{background:#222;color:#ccc;text-align:center;padding:10px}
+
+.floating{position:fixed;bottom:15px;right:15px}
+.floating a{display:block;margin-top:10px;padding:12px 18px;color:#fff;border-radius:50px;text-decoration:none;font-weight:bold}
+.whatsapp{background:#25D366}
+.call{background:#0d6efd}
+</style>
+
+<script>
+function showLang(l){
+document.querySelector('.fr').style.display=l==='fr'?'block':'none';
+document.querySelector('.ar').style.display=l==='ar'?'block':'none';
+}
+
+function sendWhatsApp(){
+let nom=document.getElementById("nom").value;
+let tel=document.getElementById("tel").value;
+let quartier=document.getElementById("quartier").value;
+let details=document.getElementById("details").value;
+let zone=document.getElementById("zone").value;
+let id="CMD-"+Math.floor(Math.random()*100000);
+
+let msg=`📦 Nouvelle commande
+ID: ${id}
+Nom: ${nom}
+Téléphone: ${tel}
+Quartier: ${quartier}
+Zone/Prix: ${zone} MAD
+Détails: ${details}`;
+
+window.location.href="https://wa.me/2126XXXXXXXX?text="+encodeURIComponent(msg);
+}
+
+function updatePrice(){
+document.getElementById("price").innerText=document.getElementById("zone").value;
+}
+
+// Suivi commande simple
+const orders = {
+  "CMD-12345":"En attente",
+  "CMD-23456":"En cours",
+  "CMD-34567":"Livrée"
+};
+
+function checkStatus(){
+  let id = document.getElementById("trackId").value.trim().toUpperCase();
+  let status = orders[id];
+  let result = document.getElementById("statusResult");
+  if(status){
+    result.innerHTML = "Status: " + status;
+  }else{
+    result.innerHTML = "Commande non trouvée. Vérifie ton ID.";
+  }
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<h1>Livraison Casablanca</h1>
+<p>Service personnel de livraison rapide</p>
+</header>
+
+<div class="lang">
+<button onclick="showLang('fr')">Français</button>
+<button onclick="showLang('ar')">العربية</button>
+</div>
+
+<!-- FR -->
+<section class="fr">
+<h2>📦 Services</h2>
+<div class="box">Livraison de colis</div>
+<div class="box">Particuliers & petits commerces</div>
+<div class="box">Instagram / Facebook</div>
+<div class="box">Paiement à la livraison</div>
+
+<h2>⏰ Horaires</h2>
+<p>Lundi – Samedi : 9h → 22h<br>Dimanche : 10h → 18h</p>
+
+<h2>📍 Zone</h2>
+<p><strong>Casablanca uniquement</strong></p>
+
+<h2>📝 Commander une livraison</h2>
+<form action="https://formsubmit.co/18e1098e4c27e2b78bcdc917ef94f2f7" method="POST">
+<input id="nom" name="nom" placeholder="Nom complet" required>
+<input id="tel" name="telephone" placeholder="Téléphone" required>
+<input id="quartier" name="quartier" placeholder="Quartier" required>
+
+<select id="zone" name="zone" onchange="updatePrice()">
+<option value="20">Centre – 20 MAD</option>
+<option value="25">Quartiers moyens – 25 MAD</option>
+<option value="30">Quartiers éloignés – 30 MAD</option>
+</select>
+
+<p><strong>Prix estimé : <span id="price">20</span> MAD</strong></p>
+
+<textarea id="details" name="details" placeholder="Détails de la livraison" required></textarea>
+
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_subject" value="Nouvelle commande - Livraison Casablanca">
+
+<button type="submit">Envoyer par email</button>
+<button type="button" onclick="sendWhatsApp()">Envoyer via WhatsApp</button>
+</form>
+</section>
+
+<!-- AR -->
+<section class="ar">
+<h2>📦 الخدمات</h2>
+<div class="box">توصيل الطرود</div>
+<div class="box">توصيل للأفراد والمتاجر الصغيرة</div>
+<div class="box">توصيل إنستغرام وفيسبوك</div>
+<div class="box">الدفع عند التسليم</div>
+
+<h2>⏰ أوقات العمل</h2>
+<p>من الإثنين إلى السبت: 9 → 22<br>الأحد: 10 → 18</p>
+
+<h2>📍 منطقة التغطية</h2>
+<p><strong>الدار البيضاء فقط</strong></p>
+</section>
+
+<section>
+<h2>🗺️ Google Maps</h2>
+<iframe src="https://www.google.com/maps?q=Casablanca&output=embed"
+width="100%" height="300" style="border:0" loading="lazy"></iframe>
+</section>
+
+<section>
+<h2>⭐ Avis clients</h2>
+<div class="box">⭐⭐⭐⭐⭐ Service rapide – Yassine</div>
+<div class="box">⭐⭐⭐⭐ Très fiable – Sara</div>
+<div class="box">⭐⭐⭐⭐⭐ Livreur sympa – Amine</div>
+</section>
+
+<section>
+<h2>📦 Suivi de commande</h2>
+<p>Entrez votre ID de commande pour vérifier le statut :</p>
+<input type="text" id="trackId" placeholder="Ex : CMD-48392">
+<button onclick="checkStatus()">Vérifier</button>
+<p id="statusResult"></p>
+</section>
+
+<section>
+<h2>📄 Conditions & Confidentialité</h2>
+<p>Service personnel de livraison à Casablanca. Les données clients sont utilisées uniquement pour la livraison.</p>
+</section>
+
+<div class="floating">
+<a class="whatsapp" href="https://wa.me/212626341191">WhatsApp</a>
+<a class="call" href="tel:+212626341191">Appeler</a>
+</div>
+
+<footer>
+© 2026 – Service personnel de livraison à Casablanca
+</footer>
+
+</body>
+</html>
